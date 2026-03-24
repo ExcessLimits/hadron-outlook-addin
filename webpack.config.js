@@ -6,12 +6,16 @@ const { getCertificatePath } = require("office-addin-dev-certs");
 module.exports = async (env, options) => {
   const isDev = options.mode === "development";
 
+  const fs = require("fs");
+  const os = require("os");
+  const certDir = `${os.homedir()}/.office-addin-dev-certs`;
   let httpsConfig = true;
   if (isDev) {
-    try {
-      const certPath = await getCertificatePath();
-      httpsConfig = { key: certPath.key, cert: certPath.cert };
-    } catch {
+    const keyPath = `${certDir}/localhost.key`;
+    const certPath = `${certDir}/localhost.crt`;
+    if (fs.existsSync(keyPath) && fs.existsSync(certPath)) {
+      httpsConfig = { key: fs.readFileSync(keyPath), cert: fs.readFileSync(certPath) };
+    } else {
       console.log("No dev certs found — run: npm run certs");
     }
   }

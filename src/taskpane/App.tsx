@@ -74,7 +74,7 @@ export default function App() {
       setEmail(ctx);
 
       // Search Monday.com by sender domain and name
-      const searchQuery = ctx.extractedCompanyName || ctx.senderDomain.split(".")[0];
+      const searchQuery = ctx.senderDomain.split(".")[0];
       const rawItems = await searchAllBoards(s.mondayApiToken, searchQuery);
 
       // AI analysis (optional — gracefully degrades if no key)
@@ -228,7 +228,7 @@ export default function App() {
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                 <div>
-                  <span style={{ confidenceDot: r.confidence }}></span>
+                  <span style={S.confidenceDot(r.confidence)} />
                   <span style={{ fontWeight: 600 }}>{r.item.name}</span>
                 </div>
                 <span style={S.pill("#02473b")}>{r.boardName}</span>
