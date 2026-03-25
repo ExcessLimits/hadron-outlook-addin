@@ -4,7 +4,10 @@
   "description": "Hadron Insurance Group — Outlook CRM Add-in for Monday.com",
   "scripts": {
     "dev": "webpack serve --mode development",
+    "dev:api": "cd api && npm run dev",
+    "dev:all": "concurrently \"npm run dev\" \"npm run dev:api\"",
     "build": "webpack --mode production",
+    "build:api": "cd api && npm run build",
     "certs": "office-addin-dev-certs install"
   },
   "dependencies": {
@@ -13,6 +16,7 @@
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
+    "concurrently": "^8.2.0",
     "@types/office-js": "^1.0.0",
     "@types/react": "^18.2.0",
     "@types/react-dom": "^18.2.0",

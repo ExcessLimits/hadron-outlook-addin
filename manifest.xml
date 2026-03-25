@@ -19,6 +19,8 @@
 
   <AppDomains>
     <AppDomain>https://localhost:3000</AppDomain>
+    <AppDomain>https://auth.monday.com</AppDomain>
+    <AppDomain>https://localhost:7071</AppDomain>
     <!-- TODO: Add your production domain here once deployed -->
     <!-- <AppDomain>https://your-production-domain.com</AppDomain> -->
   </AppDomains>

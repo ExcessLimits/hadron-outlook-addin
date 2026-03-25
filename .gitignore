@@ -281,3 +281,6 @@ buck-out/
 
 # Reference files
 .reference/
+
+# Azure Functions local settings
+api/local.settings.json

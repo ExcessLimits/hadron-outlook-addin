@@ -1,0 +1,19 @@
+{
+  "name": "hadron-crm-api",
+  "version": "1.0.0",
+  "description": "Azure Functions backend for Hadron CRM Outlook Add-in",
+  "main": "dist/api/src/functions/*.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "func start",
+    "dev": "npm run build && func start"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.5.0",
+    "@anthropic-ai/sdk": "^0.39.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.2.0",
+    "@types/node": "^20.0.0"
+  }
+}

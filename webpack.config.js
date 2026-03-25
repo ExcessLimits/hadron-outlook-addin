@@ -1,7 +1,7 @@
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
-const { getCertificatePath } = require("office-addin-dev-certs");
+const webpack = require("webpack");
 
 module.exports = async (env, options) => {
   const isDev = options.mode === "development";
@@ -27,7 +27,12 @@ module.exports = async (env, options) => {
       filename: "[name].js",
       clean: true,
     },
-    resolve: { extensions: [".tsx", ".ts", ".js"] },
+    resolve: {
+      extensions: [".tsx", ".ts", ".js"],
+      alias: {
+        shared: path.resolve(__dirname, "shared"),
+      },
+    },
     module: {
       rules: [
         { test: /\.tsx?$/, use: "ts-loader", exclude: /node_modules/ },
@@ -44,6 +49,11 @@ module.exports = async (env, options) => {
         patterns: [
           { from: "assets", to: "assets", noErrorOnMissing: true },
         ],
+      }),
+      new webpack.DefinePlugin({
+        API_BASE_URL: JSON.stringify(
+          isDev ? "http://localhost:7071/api" : "/api"
+        ),
       }),
     ],
     devServer: {
